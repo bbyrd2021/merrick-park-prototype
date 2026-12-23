@@ -42,7 +42,7 @@ def render_verse(page, reference, passage, day):
         raise ValueError('Verse section missing')
     inner = match[2]
     inner = re.sub(r'<blockquote>[\s\S]*?</blockquote>', '<blockquote>' + html.escape(passage) + '</blockquote>', inner)
-    inner = re.sub(r'<p><strong>.*?</strong></p>', '<p><strong>' + html.escape(reference) + '</strong></p>', inner, count=1)
+    inner = re.sub(r'<strong>.*?</strong>', '<strong>' + html.escape(reference) + '</strong>', inner, count=1)
     inner = inner.replace('Sample verse for design review',
         f'<a href="https://www.esv.org/{quote(reference)}/" target="_blank" rel="noopener">Read in the ESV Bible</a> · {day.strftime("%B %d, %Y")}')
     return page[:match.start()] + match[1] + inner + match[3] + page[match.end():]
@@ -59,7 +59,7 @@ def main():
             page = render_verse(page, *verse, day)
         (output / name).write_text(page)
     shutil.copytree(ROOT / 'assets', output / 'assets', dirs_exist_ok=True)
-    for name in ['.nojekyll', 'REACT-BITS-LICENSE.md', 'copyright.html']:
+    for name in ['.nojekyll', 'REACT-BITS-LICENSE.md', 'copyright.html', 'history.html']:
         shutil.copy2(ROOT / name, output / name)
     print('Built with daily ESV passage.' if verse else 'Built with sample verse; ESV_API_KEY is not configured.')
 
