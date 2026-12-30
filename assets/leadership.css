@@ -1,0 +1,173 @@
+/* Fade only the lower part of the group portrait, evenly across its width. */
+#mp-motion .team-photo{
+ display:block;
+ width:100%;
+ height:auto;
+ filter:url(#mp-team-detail);
+ /* Back the two transparent collar areas in the Canva cutout with white. */
+ --collar:linear-gradient(#e6e3df,#e6e3df);
+ background:
+  var(--collar) 79.65% 28.5% / 3.9% 4.7% no-repeat,
+  var(--collar) 57.43% 34.45% / 3.1% 2.9% no-repeat;
+ /* Sample a smoothstep curve so there's no abrupt change over the jackets
+    or visible seam where the portrait meets the ivory background. */
+ --portrait-fade:linear-gradient(to bottom,
+  #000 40%,
+  rgb(0 0 0 / .999) 43%,
+  rgb(0 0 0 / .991) 46%,
+  rgb(0 0 0 / .973) 49%,
+  rgb(0 0 0 / .942) 52%,
+  rgb(0 0 0 / .896) 55%,
+  rgb(0 0 0 / .837) 58%,
+  rgb(0 0 0 / .765) 61%,
+  rgb(0 0 0 / .683) 64%,
+  rgb(0 0 0 / .593) 67%,
+  rgb(0 0 0 / .500) 70%,
+  rgb(0 0 0 / .407) 73%,
+  rgb(0 0 0 / .317) 76%,
+  rgb(0 0 0 / .235) 79%,
+  rgb(0 0 0 / .163) 82%,
+  rgb(0 0 0 / .104) 85%,
+  rgb(0 0 0 / .058) 88%,
+  rgb(0 0 0 / .027) 91%,
+  rgb(0 0 0 / .009) 94%,
+  rgb(0 0 0 / .001) 97%,
+  transparent 100%
+ );
+ /* Let the title sit just below the fade, without a blank strip of PNG. */
+ -webkit-mask:var(--portrait-fade) top / 100% 87% no-repeat;
+ mask:var(--portrait-fade) top / 100% 87% no-repeat;
+ margin-bottom:-7.5%;
+}
+#mp-motion #mp-leadership{
+ scroll-margin-top:calc(var(--nav-height) + 20px);
+ padding:0 0 clamp(48px,5vw,72px);
+ background:#fffbec;
+}
+#mp-motion .leadership-intro{
+ width:min(96%,1033px);
+ margin:0 auto;
+ text-align:center;
+}
+#mp-motion #leadership-title{
+ margin:0 0 8px;
+ font-size:clamp(27px,5vw,46px);
+}
+#mp-motion #mp-leadership .leadership-intro p{
+ margin:0 0 20px;
+ line-height:1.45;
+}
+@media(max-width:460px){
+ #mp-motion .leadership-intro p span[aria-hidden]{display:none}
+ #mp-motion .leadership-intro p span:last-child{display:block}
+}
+#mp-motion .leadership-rule{
+ color:#a29160;
+ display:flex;
+ gap:18px;
+ align-items:center;
+ margin:0 auto clamp(16px,1.6vw,24px);
+ width:min(88%,1220px);
+}
+#mp-motion .leadership-rule::before,#mp-motion .leadership-rule::after{
+ content:"";
+ flex:1;
+ height:1px;
+ background:#d6cbae;
+}
+#mp-motion .team-link{
+ display:inline-flex;
+ align-items:center;
+ min-height:44px;
+ color:#5f0038;
+ font-weight:700;
+ text-decoration:underline;
+ text-underline-offset:5px;
+}
+#mp-motion .plum .team-link{color:#e8c76a}
+#mp-motion .team-link:hover{text-decoration-thickness:2px}
+/* On shorter screens, land on the photo just past the 24px divider. */
+@media(min-width:761px) and (max-height:875px){
+ #mp-motion #mp-leadership{scroll-margin-top:calc(var(--nav-height) - 24px)}
+ #mp-motion .leadership-rule{margin-bottom:10px}
+ #mp-motion .leadership-intro{max-width:clamp(800px,117vh,1033px)}
+}
+@media(max-width:760px){
+ #mp-motion #leadership-title{font-size:clamp(27px,7.5vw,34px)}
+ #mp-motion .team-photo{margin-bottom:-5%}
+}
+
+/* Each leadership portrait stays with its own name, including on phones. */
+#mp-motion .team-page{
+ background:#fffbec;
+ padding:clamp(32px,4.5vw,68px) 6% 48px;
+ text-align:center;
+}
+#mp-motion .team-page h1{
+ margin:0 0 clamp(36px,4.5vw,62px);
+ font:400 clamp(30px,4vw,50px)/1.2 MPCinzel,Georgia,serif;
+ text-wrap:balance;
+}
+#mp-motion .team-roster{max-width:1000px;margin:0 auto}
+#mp-motion .team-roster h2{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:22px;
+ margin:0 0 36px;
+ font:700 17px/1.35 var(--font-sans);
+ text-transform:uppercase;
+ letter-spacing:-.02em;
+}
+#mp-motion .team-roster h2::before,#mp-motion .team-roster h2::after{
+ content:"";height:1px;flex:1;background:#cdbf98;
+}
+#mp-motion .team-roster section+section{margin-top:52px}
+#mp-motion .team-roster ul{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:26px 5%;
+ list-style:none;
+ margin:auto;
+ padding:0;
+}
+#mp-motion .team-roster li,#mp-motion .pastor-profile{
+ display:flex;
+ align-items:center;
+ gap:clamp(22px,2.4vw,34px);
+ text-align:left;
+ font:400 clamp(20px,2.05vw,26px)/1.3 MPCinzel,Georgia,serif;
+}
+#mp-motion .team-roster li:not(:has(img)){justify-content:center;text-align:center}
+#mp-motion .team-roster img{
+ display:block;
+ flex:none;
+ width:clamp(104px,11vw,136px);
+ height:auto;
+ aspect-ratio:1;
+ object-fit:cover;
+ object-position:50% 0;
+ border-radius:50%;
+ outline:1px solid #a29160;
+ outline-offset:5px;
+}
+#mp-motion .pastor-profile{justify-content:center;gap:clamp(26px,4vw,58px)}
+#mp-motion .pastor-profile img{width:clamp(162px,17vw,216px);outline-offset:7px}
+#mp-motion .pastor-profile h2{gap:16px;margin:0 0 10px}
+#mp-motion .pastor-profile p{margin:0;font-size:clamp(30px,3.1vw,40px)}
+#mp-motion .team-roster .team-link{margin-top:48px;font-size:16px}
+@media(max-width:760px){
+ #mp-motion .team-page{padding:34px 24px}
+ #mp-motion .team-page h1{font-size:clamp(23px,7vw,34px);line-height:1.3}
+ #mp-motion .team-roster{max-width:440px}
+ #mp-motion .team-roster section+section{margin-top:40px}
+ #mp-motion .team-roster ul{grid-template-columns:1fr;gap:28px}
+ #mp-motion .team-roster li{gap:22px;font-size:clamp(17px,5vw,22px)}
+ #mp-motion .team-roster img{width:clamp(76px,23vw,104px);outline-offset:4px}
+ #mp-motion .team-roster h2{font-size:16px;gap:16px;margin-bottom:26px}
+ #mp-motion .pastor-profile{flex-direction:column;gap:22px;text-align:center}
+ #mp-motion .pastor-profile img{width:clamp(126px,37vw,166px);outline-offset:6px}
+ #mp-motion .pastor-profile h2{margin-bottom:6px}
+ #mp-motion .pastor-profile p{font-size:clamp(26px,7.4vw,32px)}
+ #mp-motion .team-roster .team-link{margin-top:32px}
+}
