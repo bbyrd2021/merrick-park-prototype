@@ -1,0 +1,20 @@
+---
+import type { ChurchEvent } from '../data/events';
+
+interface Props { events: ChurchEvent[] }
+const { events } = Astro.props;
+const date = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'full', timeStyle: 'short', timeZone: 'America/New_York',
+});
+---
+<section class="section plum events" id="mp-events">
+  <h2>Upcoming at the Park</h2>
+  {events.length === 0 && <p>We’ll share our next event here once the date is set.</p>}
+  {events.map(event => (
+    <article>
+      <h3 class="subheading">{event.title}</h3>
+      <p><time datetime={event.startsAt}>{date.format(new Date(event.startsAt))}</time></p>
+      {event.description && <p>{event.description}</p>}
+    </article>
+  ))}
+</section>

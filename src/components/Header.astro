@@ -1,0 +1,28 @@
+---
+interface Props { home: boolean }
+const { home } = Astro.props;
+const sections = [
+  ['home', 'Home'],
+  ['worship', 'Worship'],
+  ['events', 'Events'],
+  ['history', 'Our History'],
+  ['leadership', 'Leadership'],
+  ['ministries', 'Ministries'],
+  ['radio', 'Radio'],
+  ['verse', 'Daily verse'],
+];
+---
+<header>
+  <img class="brand" src="assets/wordmark.png" alt="Merrick Park Baptist Church" />
+  <img class="mobile-brand" src="assets/monogram.webp" alt="Merrick Park Baptist Church" />
+  <button class="menu" id="mp-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="mp-nav" type="button">
+    <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+  <nav class="navlinks" id="mp-nav" aria-label="Main navigation">
+    {sections.map(([id, label]) => {
+      const current = !home && id === 'leadership';
+      const href = current ? '#mp-main' : (home ? '' : 'index.html') + '#mp-' + id;
+      return <a href={href} aria-current={current ? 'page' : undefined}>{label}</a>;
+    })}
+  </nav>
+</header>

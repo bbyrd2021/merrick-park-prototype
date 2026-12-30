@@ -1,0 +1,35 @@
+---
+import ChurchPage from '../layouts/ChurchPage.astro';
+import Hero from '../components/Hero.astro';
+import Community from '../components/Community.astro';
+import Worship from '../components/Worship.astro';
+import Events from '../components/Events.astro';
+import History from '../components/History.astro';
+import Leadership from '../components/Leadership.astro';
+import Ministries from '../components/Ministries.astro';
+import Radio from '../components/Radio.astro';
+import Verse from '../components/Verse.astro';
+import Updates from '../components/Updates.astro';
+import { events } from '../data/events';
+---
+<ChurchPage
+  home
+  title="Merrick Park Baptist Church — Prototype V1"
+  description="A new chapter at Merrick Park Baptist Church. Explore our first website design prototype."
+>
+  <Hero />
+  <Community />
+  <Worship />
+  <Events events={events} />
+  <History />
+  <Leadership />
+  <Ministries />
+  <Radio />
+  <Verse />
+  <Updates />
+</ChurchPage>
+
+<script>
+  import '../scripts/home.js';
+  import '../scripts/light-rays.js';
+</script>

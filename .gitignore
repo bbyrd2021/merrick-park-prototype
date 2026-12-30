@@ -1,2 +1,13 @@
 _site/
 __pycache__/
+node_modules/
+dist/
+.astro/
+.wix/
+.wrangler/
+.env
+.env.*
+.dev.vars*
+wix.config.json
+*.log
+.DS_Store

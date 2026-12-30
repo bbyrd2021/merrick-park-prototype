@@ -1,0 +1,39 @@
+---
+import ChurchPage from '../layouts/ChurchPage.astro';
+import { pastor, elders, ministers } from '../data/leaders';
+
+const groups = [
+  { id: 'team-elders', title: 'Elders', people: elders, loading: 'eager' },
+  { id: 'team-ministers', title: 'Ministers', people: ministers, loading: 'lazy' },
+] as const;
+const pastorName = pastor.first + ' ' + pastor.last;
+---
+<ChurchPage
+  title="Our Leadership Team — Merrick Park Baptist Church"
+  description="Meet Pastor Kelvin Jenkins, the elders and the ministers of Merrick Park Baptist Church in Jamaica, Queens."
+>
+  <h1>Our Leadership Team</h1>
+  <div class="team-roster">
+    <section class="pastor-profile" aria-labelledby="team-pastor">
+      <img src={pastor.portrait} width={pastor.width} height={pastor.height} alt={'Pastor ' + pastorName} fetchpriority="high" />
+      <div>
+        <h2 id="team-pastor">Pastor</h2>
+        <p>{pastorName}</p>
+      </div>
+    </section>
+    {groups.map(group => (
+      <section aria-labelledby={group.id}>
+        <h2 id={group.id}>{group.title}</h2>
+        <ul>
+          {group.people.map(person => (
+            <li>
+              <img src={person.portrait} width={person.width} height={person.height} loading={group.loading} alt="" />
+              <span>{person.first} {person.last.includes('-') ? <span class="surname">{person.last}</span> : person.last}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <a class="team-link" href="index.html#mp-leadership">Back to Merrick Park</a>
+  </div>
+</ChurchPage>

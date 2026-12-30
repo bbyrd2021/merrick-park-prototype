@@ -3,7 +3,6 @@ import html
 import json
 import os
 import re
-import shutil
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlencode, quote
@@ -51,17 +50,12 @@ def main():
     day = datetime.now(ZoneInfo('America/New_York')).date()
     key = os.environ.get('ESV_API_KEY', '').strip()
     verse = fetch_verse(key, day) if key else None
-    output = ROOT / '_site'
-    output.mkdir(exist_ok=True)
+    output = ROOT / 'dist'
     for name in ['index.html', 'brand-preview.html']:
-        page = (ROOT / name).read_text()
+        page = (output / name).read_text()
         if verse:
             page = render_verse(page, *verse, day)
         (output / name).write_text(page)
-    shutil.copytree(ROOT / 'assets', output / 'assets', dirs_exist_ok=True)
-    for name in ['.nojekyll', 'REACT-BITS-LICENSE.md', 'copyright.html', 'history.html',
-                 'leadership.html', 'navigation.js']:
-        shutil.copy2(ROOT / name, output / name)
     print('Built with daily ESV passage.' if verse else 'Built with sample verse; ESV_API_KEY is not configured.')
 
 if __name__ == '__main__':

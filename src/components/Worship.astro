@@ -1,0 +1,14 @@
+---
+import { church } from '../data/church';
+---
+<section class="section visit" id="mp-worship" aria-labelledby="worship-title">
+<svg width="154" height="42" viewBox="0 0 154 42" aria-hidden="true" fill="none" stroke="#a29160"><path d="M0 17h52m50 0h52"/><path stroke-width="3" d="M77 1v40M64 15h26"/></svg>
+<h2 id="worship-title">Worship With Us</h2>
+<p>Whether it’s your first visit or you grew up here, there’s a place for you at Merrick Park.</p>
+<div class="visit-options">
+<div><h3 class="subheading">Sunday Worship</h3><p>Every Sunday at <strong>{church.serviceTime}</strong><br>Eastern Time</p>
+<a class="action" href={church.youtube + '/streams'} target="_blank" rel="noopener">Watch on YouTube</a></div>
+<div><h3 class="subheading">Our Location</h3><p>{church.street}<br>{church.city}</p>
+<a class="action" href={church.directions}>Get directions</a></div>
+</div>
+</section>

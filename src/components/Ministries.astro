@@ -1,0 +1,26 @@
+---
+import { church } from '../data/church';
+import { ministries } from '../data/ministries';
+---
+<section class="section plum split directory" id="mp-ministries" aria-labelledby="ministries-title">
+<div>
+<h2 id="ministries-title">Ministries &amp;<br>Auxiliaries</h2>
+<p>Serving Together • Growing in Fellowship<span class="reference">1 Corinthians 12:27</span></p>
+<a class="action" href={'mailto:' + church.email + '?subject=Getting%20involved%20at%20Merrick%20Park'}>Get involved</a></div>
+<div>
+  {ministries.map(({ title, items }, index) => (
+    <details open={index === 0}>
+      <summary>{title}</summary>
+      <div class="ministry-panel">
+        <ul>
+          {items.map(item => (
+            <li>
+              <strong>{item.leadership ? <a class="team-link" href="leadership.html">{item.name}</a> : item.name}</strong>{item.description}<small>{item.reference}</small>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
+  ))}
+</div>
+</section>

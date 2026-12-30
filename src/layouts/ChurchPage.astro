@@ -1,0 +1,44 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ShareMetadata from '../components/ShareMetadata.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+}
+const { title, description, home = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    {import.meta.env.PROD && Astro.isPrerendered && (
+      <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://static.wixstatic.com; frame-src https://open.spotify.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    )}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {home && <ShareMetadata />}
+    {home && <link rel="stylesheet" href="assets/reset.css" />}
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/leadership.css" />
+    <link rel="stylesheet" href="assets/page-motion.css" />
+    {home && <link rel="stylesheet" href="assets/home.css" />}
+    <!-- Resolve the destination before the entrance animation starts. -->
+    <script is:inline src="navigation.js" defer blocking={home ? 'render' : undefined}></script>
+  </head>
+  <body>
+    <div id="mp-motion">
+      <a class="skip-link" href="#mp-main">Skip to main content</a>
+      <Header home={home} />
+      <main id="mp-main" class={home ? undefined : 'team-page'} tabindex="-1">
+        <slot />
+      </main>
+      <Footer home={home} />
+    </div>
+  </body>
+</html>
