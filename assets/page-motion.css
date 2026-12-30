@@ -5,10 +5,8 @@
 }
 
 @media(prefers-reduced-motion:no-preference){
- /* Browsers with cross-document transitions can also blend the page change,
-    including Back and Forward. Keep the shared masthead in place. */
- @view-transition{navigation:auto}
- ::view-transition-group(root){animation-duration:.2s}
+ /* Animate live content only. A full-page snapshot can intercept header taps. */
+ .reset-entrance{--mp-entrance:none}
 
  #mp-motion .hero-line,
  #mp-motion .copy p,
@@ -18,7 +16,7 @@
  #mp-motion .page-arrival>:not(.leadership-rule),
  .scripture-page>h1,
  .scripture-page>p{
-  animation:mp-enter .85s ease .12s backwards;
+  animation:var(--mp-entrance,mp-enter) .85s ease .12s backwards;
  }
  #mp-motion .hero-phrase:nth-child(2) .hero-line{animation-delay:.48s}
  #mp-motion .copy p{animation-delay:.85s}
@@ -32,7 +30,8 @@
  /* A quick Tab should always show the focused link, even during the delay. */
  #mp-motion .hero-visit:focus-visible,
  #mp-motion .team-roster>:focus-within,
- #mp-motion .page-arrival>:focus-within,
+ #mp-motion .page-arrival>:focus-visible,
+ #mp-motion .page-arrival>:has(:focus-visible),
  .scripture-page>p:focus-within{
   opacity:1!important;transform:none!important;
  }

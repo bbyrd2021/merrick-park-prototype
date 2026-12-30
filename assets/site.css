@@ -74,18 +74,34 @@ html,body{margin:0!important;padding:0!important;background:#fffbec!important;co
 @media(max-width:850px){
  #mp-motion{--nav-height:88px}
  #mp-motion>header{padding:18px 24px;gap:12px;min-height:88px}
- #mp-motion .brand,#mp-motion nav{display:none}
+ #mp-motion .brand{display:none}
  #mp-motion .mobile-brand{display:block;width:55px;height:auto}
  #mp-motion .menu{display:flex;margin-left:auto;cursor:pointer}
- #mp-motion .navlinks.open{max-height:calc(100dvh - var(--nav-height));overflow-y:auto;overscroll-behavior:contain}
  #mp-motion .menu:hover,#mp-motion .menu[aria-expanded="true"]{background:#fffbec}
- #mp-motion .navlinks.open{position:absolute;top:100%;left:0;right:0;width:auto;display:flex;flex-direction:column;gap:0;padding:12px 24px 20px;margin:0;background:#fffbec;border-top:1px solid #a2916044;border-bottom:1px solid #a2916066;box-shadow:0 16px 24px #35001b12;animation:mp-menu-in .2s ease both}
+ #mp-motion .navlinks{
+  position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+  padding:12px 24px 20px;background:#fffbec;
+  border-top:1px solid #a2916044;border-bottom:1px solid #a2916066;box-shadow:0 16px 24px #35001b12;
+  max-height:calc(100dvh - var(--nav-height));overflow-y:auto;overscroll-behavior:contain;
+  visibility:hidden;pointer-events:none;opacity:0;
+  transform:translateY(-8px);clip-path:inset(0 0 100% 0);
+ }
+ #mp-motion .navlinks.open{
+  visibility:visible;pointer-events:auto;opacity:1;
+  transform:none;clip-path:inset(0 -32px -48px -32px);
+ }
  #mp-motion .navlinks a{display:flex;min-height:50px;padding:12px 4px;font-size:16px;border-bottom:1px solid #5f003812}
  #mp-motion .navlinks a:last-child{border-bottom:0}
  #mp-motion .navlinks a:hover{color:#5f0038;background:#5f003807}
 }
-@keyframes mp-menu-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#mp-motion .menu-icon span{transition:none}#mp-motion .navlinks.open{animation:none}}
+@media(max-width:850px) and (prefers-reduced-motion:no-preference){
+ /* Keep painting the panel through its exit, even if the visitor reverses it. */
+ #mp-motion .navlinks.menu-motion{
+  transition:clip-path .26s ease,transform .26s ease,opacity .26s ease,visibility 0s .26s;
+ }
+ #mp-motion .navlinks.open{transition-delay:0s}
+}
+@media(prefers-reduced-motion:reduce){#mp-motion .menu-icon span{transition:none}}
 
 /* Church footer */
 #mp-motion footer{
