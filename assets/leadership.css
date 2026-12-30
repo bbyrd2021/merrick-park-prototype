@@ -126,19 +126,21 @@
 #mp-motion .team-roster ul{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:26px 5%;
+ gap:42px 5%;
  list-style:none;
  margin:auto;
  padding:0;
 }
 #mp-motion .team-roster li,#mp-motion .pastor-profile{
  display:flex;
+ flex-direction:column;
  align-items:center;
- gap:clamp(22px,2.4vw,34px);
- text-align:left;
+ gap:20px;
+ text-align:center;
  font:400 clamp(20px,2.05vw,26px)/1.3 MPCinzel,Georgia,serif;
 }
-#mp-motion .team-roster li:not(:has(img)){justify-content:center;text-align:center}
+#mp-motion .team-roster li{overflow-wrap:anywhere}
+#mp-motion .team-roster .surname{display:inline-block;max-width:100%}
 #mp-motion .team-roster img{
  display:block;
  flex:none;
@@ -151,7 +153,7 @@
  outline:1px solid #a29160;
  outline-offset:5px;
 }
-#mp-motion .pastor-profile{justify-content:center;gap:clamp(26px,4vw,58px)}
+#mp-motion .pastor-profile{gap:24px}
 #mp-motion .pastor-profile img{width:clamp(162px,17vw,216px);outline-offset:7px}
 #mp-motion .pastor-profile h2{gap:16px;margin:0 0 10px}
 #mp-motion .pastor-profile p{margin:0;font-size:clamp(30px,3.1vw,40px)}
@@ -161,11 +163,11 @@
  #mp-motion .team-page h1{font-size:clamp(23px,7vw,34px);line-height:1.3}
  #mp-motion .team-roster{max-width:440px}
  #mp-motion .team-roster section+section{margin-top:40px}
- #mp-motion .team-roster ul{grid-template-columns:1fr;gap:28px}
- #mp-motion .team-roster li{gap:22px;font-size:clamp(17px,5vw,22px)}
+ #mp-motion .team-roster ul{grid-template-columns:1fr;gap:32px}
+ #mp-motion .team-roster li{gap:16px;font-size:clamp(17px,5vw,22px)}
  #mp-motion .team-roster img{width:clamp(76px,23vw,104px);outline-offset:4px}
  #mp-motion .team-roster h2{font-size:16px;gap:16px;margin-bottom:26px}
- #mp-motion .pastor-profile{flex-direction:column;gap:22px;text-align:center}
+ #mp-motion .pastor-profile{gap:22px}
  #mp-motion .pastor-profile img{width:clamp(126px,37vw,166px);outline-offset:6px}
  #mp-motion .pastor-profile h2{margin-bottom:6px}
  #mp-motion .pastor-profile p{font-size:clamp(26px,7.4vw,32px)}
